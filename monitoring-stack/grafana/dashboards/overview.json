@@ -1,0 +1,32 @@
+{
+  "title": "Infra Overview",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "CPU Usage (node)",
+      "targets": [
+        {
+          "expr": "100 - (avg by(instance)(irate(node_cpu_seconds_total{mode='idle'}[5m])) * 100)"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Container CPU (cAdvisor)",
+      "targets": [
+        {
+          "expr": "sum(rate(container_cpu_usage_seconds_total[5m]))"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "HTTP p95 Latency",
+      "targets": [
+        {
+          "expr": "job:http_request_duration_seconds:95quantile"
+        }
+      ]
+    }
+  ]
+}

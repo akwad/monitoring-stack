@@ -1,0 +1,12 @@
+groups:
+- name: service-slo
+  rules:
+  - record: job:http_request_duration_seconds:95quantile
+    expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))
+  - alert: HighRequestLatency
+    expr: job:http_request_duration_seconds:95quantile > 0.5
+    for: 5m
+    labels: { severity: warning }
+    annotations:
+      summary: "High latency (p95 > 500ms)"
+      description: "Service p95 latency is above 500ms for 5m."
